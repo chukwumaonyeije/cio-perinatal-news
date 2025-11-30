@@ -91,11 +91,19 @@ export async function GET(request: NextRequest) {
 
     const duration = Date.now() - startTime;
 
+    // Calculate score distribution for debugging
+    const scoreDistribution = enrichedItems.reduce((acc, item) => {
+      const score = item.relevanceScore;
+      acc[score] = (acc[score] || 0) + 1;
+      return acc;
+    }, {} as Record<number, number>);
+
     console.log('=== Ingestion process complete ===');
     console.log(`Duration: ${duration}ms`);
     console.log(`Scraped: ${scrapedItems.length}`);
     console.log(`Analyzed: ${enrichedItems.length}`);
     console.log(`Inserted: ${insertedItems.length}`);
+    console.log('Score distribution:', scoreDistribution);
 
     return NextResponse.json({
       success: true,
@@ -104,6 +112,7 @@ export async function GET(request: NextRequest) {
       analyzed: enrichedItems.length,
       inserted: insertedItems.length,
       itemsBySource: scrapeSummary.itemsBySource,
+      scoreDistribution,
       errors: scrapeSummary.errors.length > 0 ? scrapeSummary.errors : undefined,
       duration,
     });
