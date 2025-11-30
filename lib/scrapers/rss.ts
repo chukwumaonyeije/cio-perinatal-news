@@ -10,14 +10,6 @@ const RSS_FEEDS = [
     url: 'https://www.healthcareitnews.com/rss/news',
     source: 'Healthcare IT News',
   },
-  {
-    url: 'https://www.beckershospitalreview.com/rss.xml',
-    source: 'Becker\'s Hospital Review',
-  },
-  {
-    url: 'https://www.fiercehealthcare.com/rss',
-    source: 'Fierce Healthcare',
-  },
   // Medical Journals - OBGYN/MFM
   {
     url: 'https://rss.sciencedirect.com/publication/science/00029378',
@@ -27,6 +19,19 @@ const RSS_FEEDS = [
   {
     url: 'https://www.medpagetoday.com/rss/obgyn.xml',
     source: 'MedPage Today - OBGYN',
+  },
+  // Additional medical news sources
+  {
+    url: 'https://www.medscape.com/rss/obgyn',
+    source: 'Medscape OBGYN',
+  },
+  {
+    url: 'https://www.healthcarefinancenews.com/rss.xml',
+    source: 'Healthcare Finance News',
+  },
+  {
+    url: 'https://journals.lww.com/greenjournal/pages/rss.aspx',
+    source: 'Obstetrics & Gynecology Journal',
   },
 ];
 
