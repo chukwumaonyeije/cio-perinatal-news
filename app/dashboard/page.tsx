@@ -1,6 +1,7 @@
 import { createAdminClient } from '@/lib/supabase/server';
 import Dashboard from '@/components/Dashboard';
 import LogoutButton from '@/components/LogoutButton';
+import RefreshButton from '@/components/RefreshButton';
 import { Database } from '@/lib/supabase/database.types';
 
 type NewsItem = Database['public']['Tables']['news_items']['Row'];
@@ -29,6 +30,7 @@ export default async function Home() {
               </p>
             </div>
             <div className="flex items-center gap-6">
+              <RefreshButton />
               <div className="text-right">
                 <p className="text-xs text-gray-500">Last updated</p>
                 <p className="text-sm font-medium text-gray-700">

@@ -58,9 +58,9 @@ export async function GET(request: NextRequest) {
       delayMs: 1000,
     });
 
-    // Step 3: Filter items with score >= 3
-    const relevantItems = enrichedItems.filter(item => item.relevanceScore >= 3);
-    console.log(`${relevantItems.length}/${enrichedItems.length} items passed relevance threshold (score >= 3)`);
+    // Step 3: Filter items with score >= 2
+    const relevantItems = enrichedItems.filter(item => item.relevanceScore >= 2);
+    console.log(`${relevantItems.length}/${enrichedItems.length} items passed relevance threshold (score >= 2)`);
 
     if (relevantItems.length === 0) {
       console.log('No relevant items found, ending process');
