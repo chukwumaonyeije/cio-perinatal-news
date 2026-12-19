@@ -65,7 +65,7 @@ export async function analyzeItem(item: ScrapedItem): Promise<EnrichedItem | nul
     const userPrompt = `Title: ${item.title}\n\nContent: ${item.content.slice(0, 1000)}`; // Limit to 1000 chars to save tokens
 
     const completion = await getOpenAIClient().chat.completions.create({
-      model: 'gpt-4o-mini',
+      model: 'gpt-6-luna',
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: userPrompt },
